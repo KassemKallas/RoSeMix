@@ -1,0 +1,41 @@
+name: Smoke
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install -e . --no-build-isolation
+
+      - name: Run unit tests
+        run: |
+          python -m unittest discover -s tests
+
+      - name: Run synthetic smoke experiment
+        run: |
+          rosemix \
+            --config configs/debug_fake_mnist.yaml \
+            --set output.root_dir=.ci_outputs \
+            --set output.experiment_name=github_smoke

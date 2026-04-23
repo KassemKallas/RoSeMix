@@ -1,0 +1,60 @@
+dataset:
+  name: fake_mnist
+  root: data
+  download: false
+  finetune_fraction: 0.1
+  fake_train_size: 192
+  fake_test_size: 64
+  max_train_samples: 128
+  max_test_samples: 64
+  max_finetune_samples: 32
+
+model:
+  name: lenet5
+  pretrained: false
+
+watermark:
+  k: 2
+  owner_key: debug-owner-key
+  hash_name: sha512
+  hash_image_count: 16
+  train_trigger_size: 32
+  test_trigger_size: 16
+  verification_threshold: 25.0
+  overlay:
+    pattern: checkerboard
+    position: top_left
+    size: 6
+
+training:
+  epochs: 1
+  batch_size: 32
+  learning_rate: 0.001
+  optimizer: adam
+  momentum: 0.9
+  weight_decay: 0.0
+  finetune_epochs: 1
+  finetune_lr_scale: 0.1
+  num_workers: 0
+  device: auto
+  seed: 7
+
+attacks:
+  run_finetune: true
+  run_pruning: true
+  pruning_rates: [0.0, 0.5]
+  pruning_runs: 1
+  run_dynamic_quantization: true
+  dynamic_quantization_dtypes: [qint8, float16]
+  run_jpeg: true
+  jpeg_qualities: [55]
+  run_usurper: true
+  usurper_trials: 4
+
+output:
+  root_dir: outputs
+  experiment_name: debug_fake_mnist
+  save_checkpoints: true
+
+run_benign_training: true
+run_watermark_training: true

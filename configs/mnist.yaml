@@ -1,0 +1,55 @@
+dataset:
+  name: mnist
+  root: data
+  download: true
+  finetune_fraction: 0.1
+
+model:
+  name: lenet5
+  pretrained: false
+
+watermark:
+  k: 2
+  owner_key: replace-with-a-private-owner-key
+  hash_name: sha512
+  hash_image_count: 64
+  train_trigger_size: 500
+  test_trigger_size: 500
+  verification_threshold: 25.0
+  overlay:
+    pattern: checkerboard
+    position: top_left
+    size: 6
+
+training:
+  epochs: 100
+  batch_size: 64
+  learning_rate: 0.001
+  optimizer: adam
+  momentum: 0.9
+  weight_decay: 0.0
+  finetune_epochs: 15
+  finetune_lr_scale: 0.1
+  num_workers: 0
+  device: auto
+  seed: 42
+
+attacks:
+  run_finetune: true
+  run_pruning: true
+  pruning_rates: [0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]
+  pruning_runs: 5
+  run_dynamic_quantization: true
+  dynamic_quantization_dtypes: [qint8, float16]
+  run_jpeg: true
+  jpeg_qualities: [55]
+  run_usurper: true
+  usurper_trials: 100
+
+output:
+  root_dir: outputs
+  experiment_name: mnist
+  save_checkpoints: true
+
+run_benign_training: true
+run_watermark_training: true

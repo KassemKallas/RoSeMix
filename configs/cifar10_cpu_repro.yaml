@@ -1,0 +1,58 @@
+dataset:
+  name: cifar10
+  root: data
+  download: true
+  finetune_fraction: 0.1
+  max_train_samples: 2048
+  max_test_samples: 512
+  max_finetune_samples: 512
+
+model:
+  name: vgg19
+  pretrained: false
+
+watermark:
+  k: 2
+  owner_key: replace-with-a-private-owner-key
+  hash_name: sha512
+  hash_image_count: 32
+  train_trigger_size: 256
+  test_trigger_size: 128
+  verification_threshold: 25.0
+  overlay:
+    pattern: checkerboard
+    position: top_left
+    size: 6
+
+training:
+  epochs: 8
+  batch_size: 32
+  learning_rate: 0.001
+  optimizer: sgd
+  momentum: 0.9
+  weight_decay: 0.0
+  finetune_epochs: 2
+  finetune_lr_scale: 0.1
+  num_workers: 0
+  device: auto
+  seed: 42
+
+attacks:
+  run_finetune: true
+  run_pruning: true
+  pruning_rates: [0.0, 0.3]
+  pruning_runs: 1
+  run_dynamic_quantization: true
+  dynamic_quantization_dtypes: [qint8]
+  run_jpeg: true
+  jpeg_qualities: [55]
+  run_usurper: true
+  usurper_trials: 16
+
+output:
+  root_dir: outputs
+  experiment_name: cifar10_cpu_repro
+  save_checkpoints: true
+
+run_benign_training: true
+run_watermark_training: true
